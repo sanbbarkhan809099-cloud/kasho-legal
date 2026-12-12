@@ -59,6 +59,7 @@ function handleDeleteReq(e){
   var digits = document.getElementById("mobileNum").value.replace(/\D/g, "");
   var box = document.getElementById("reqMsg");
   box.style.display = "block";
+
   if(digits.length < 10){
     box.style.background = "#fef2f2";
     box.style.border = "1px solid #fecaca";
@@ -66,10 +67,21 @@ function handleDeleteReq(e){
     box.textContent = "Please enter a valid 10-digit registered mobile number.";
     return;
   }
+
+  var cleanNum = digits.slice(-10);
+  var email = "sanbbarkhan809099@gmail.com";
+  var subject = "Account Deletion Request - Kasho PRO";
+  var bodyText = "Hello Kasho PRO Team,\r\n\r\nI want to delete my account. My registered mobile number is: +91 " + cleanNum + "\r\n\r\nThank you.";
+
+  window.location.href =
+    "mailto:" + encodeURIComponent(email) +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(bodyText);
+
   box.style.background = "#ecfdf5";
   box.style.border = "1px solid #a7f3d0";
   box.style.color = "#065f46";
-  box.textContent = "Request noted for +91-" + digits.slice(-10) + ". Account data will be processed for deletion within 7 working days.";
+  box.textContent = "Email app opening... Please send the email to complete your request.";
 }
 </script>
 </body>
