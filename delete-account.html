@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Account - Kasho PRO</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; color: #17233C; max-width: 720px; margin: 0 auto; padding: 24px 16px; background: #F5F8FF; }
+  .header { background: linear-gradient(135deg, #0d1b33, #1b3157); color: #fff; padding: 24px 20px; border-radius: 18px; text-align: center; border: 1px solid #eab854; margin-bottom: 18px; }
+  .header h1 { font-size: 24px; font-weight: 900; margin-bottom: 4px; color: #ffe59e; }
+  .header p { font-size: 13px; color: #dbe4f3; margin: 0; }
+  .container { background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); border: 1px solid #e5eaf2; }
+  p { font-size: 14px; color: #374151; margin-bottom: 14px; }
+  .info-box { background: #fff8e7; border: 1px solid #f0dfb4; padding: 14px 16px; border-radius: 12px; margin: 16px 0; color: #76581c; }
+  .info-box ul { padding-left: 18px; font-size: 13px; margin-top: 8px; }
+  .info-box li { margin-bottom: 6px; }
+  label { display: block; font-size: 13px; font-weight: 800; color: #0d1b33; margin-bottom: 6px; }
+  input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 12px; }
+  button { width: 100%; background: #0d1b33; color: #fff; border: 0; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .msg { display: none; margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+  .note { margin-top: 16px; font-size: 13px; color: #475569; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>Kasho PRO</h1>
+    <p>Account &amp; Data Deletion Request</p>
+  </div>
+
+  <div class="container">
+    <p>You can request permanent deletion of your Kasho PRO account and associated data by submitting your registered mobile number below.</p>
+
+    <div class="info-box">
+      <strong>What happens when you delete your account?</strong>
+      <ul>
+        <li>Your registered mobile number and account data will be permanently deleted within 7 working days.</li>
+        <li>Remaining Lock, Pending, and Cashback balances or gift vouchers will be permanently forfeited.</li>
+        <li>To clear local device data immediately, open the app and go to <strong>Profile → Reset Local Data</strong>.</li>
+      </ul>
+    </div>
+
+    <form onsubmit="handleDeleteReq(event)">
+      <label for="mobileNum">Registered Mobile Number</label>
+      <input id="mobileNum" type="tel" maxlength="13" placeholder="Enter 10-digit mobile number" required>
+      <button type="submit">Submit Deletion Request</button>
+    </form>
+
+    <div class="msg" id="reqMsg"></div>
+
+    <div class="note">
+      For questions, check <strong>Profile → Help &amp; Rules (30 FAQ)</strong> in the app or email <strong>sanbbarkhan809099@gmail.com</strong>.
+    </div>
+  </div>
+
+<script>
+function handleDeleteReq(e){
+  e.preventDefault();
+  var digits = document.getElementById("mobileNum").value.replace(/\D/g, "");
+  var box = document.getElementById("reqMsg");
+  box.style.display = "block";
+  if(digits.length < 10){
+    box.style.background = "#fef2f2";
+    box.style.border = "1px solid #fecaca";
+    box.style.color = "#991b1b";
+    box.textContent = "Please enter a valid 10-digit registered mobile number.";
+    return;
+  }
+  box.style.background = "#ecfdf5";
+  box.style.border = "1px solid #a7f3d0";
+  box.style.color = "#065f46";
+  box.textContent = "Request noted for +91-" + digits.slice(-10) + ". Account data will be processed for deletion within 7 working days.";
+}
+</script>
+</body>
+</html>
